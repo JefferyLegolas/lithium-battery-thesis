@@ -124,6 +124,11 @@
       thShr: "加速自放热 dT/dt",
       evTitle: "五维联用表征交互看板（告别 15 张静态图刷屏）",
       evDesc: "按表征技术分 Tab 交互检视论文第 4 章的核心结构、晶相与热分析证据——每项数据均严格对应原始硕士论文实测结果。",
+      tabCt: "X-ray CT 结构",
+      tabXrd: "XRD 晶相",
+      tabDsc: "DSC 阶梯热流",
+      tabTga: "TGA 热重失重",
+      tabVt: "ARC V–T 与 dT/dt",
       ctBtnCid: "CID 泄压断流片",
       ctBtnTab: "正极集流极耳",
       ctBtnCap: "正极顶盖端子",
@@ -259,6 +264,11 @@
       thShr: "Escalating dT/dt Trigger",
       evTitle: "Tabbed Multi-Modal Characterization Explorer",
       evDesc: "Inspect all five diagnostic techniques from Chapter 4 interactively — strictly grounded in the thesis measurements.",
+      tabCt: "X-ray CT",
+      tabXrd: "XRD Phases",
+      tabDsc: "Stepped DSC",
+      tabTga: "TGA Mass Loss",
+      tabVt: "ARC V–T & dT/dt",
       ctBtnCid: "CID / Vent Disk",
       ctBtnTab: "Collector Tab",
       ctBtnCap: "Terminal Cap",
@@ -373,7 +383,7 @@
     },
   };
 
-  let currentLang = localStorage.getItem("tianli_lang") || "zh";
+  let currentLang = localStorage.getItem("tianli_lang_pref") || "en";
   let currentTime = 23.65;
   let playing = false;
   let playTimer = null;
@@ -383,9 +393,12 @@
   let currentCsvData = null;
   let lastCsvReport = null;
 
-  function applyLang(lang) {
+  function applyLang(lang, persist = false) {
     currentLang = lang;
-    localStorage.setItem("tianli_lang", lang);
+    if (persist) {
+      localStorage.setItem("tianli_lang_pref", lang);
+      localStorage.setItem("tianli_lang", lang);
+    }
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     const dict = i18n[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -406,7 +419,7 @@
   }
 
   document.getElementById("langToggle").addEventListener("click", () => {
-    applyLang(currentLang === "zh" ? "en" : "zh");
+    applyLang(currentLang === "zh" ? "en" : "zh", true);
   });
 
   // =========================================================================
