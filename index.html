@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Li-ion Pre-Runaway Voltage Lab &amp; BMS Early-Warning Tool | Tianli Shi · 史天立</title>
   <meta name="description" content="UCL MSc Research Project by Tianli Shi: Anomalous voltage responses preceding thermal runaway in cylindrical BAK B18650CX-20M lithium-ion cells, interactive BMS phased warning simulator, and client-side ARC CSV detector." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070c14'/%3E%3Cpath d='M12 20 H28 L31 38 L40 39 L43 52 L50 26 L54 50' stroke='%232dd4bf' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23111718'/%3E%3Cpath d='M12 20 H28 L31 38 L40 39 L43 52 L50 26 L54 50' stroke='%23d2ff00' stroke-width='4.5' fill='none' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -259,36 +259,36 @@
                     <line x1="6" y1="0" x2="6" y2="10" stroke="#1e293b" stroke-width="2"/>
                   </pattern>
                 </defs>
-                <rect x="0" y="0" width="560" height="320" rx="10" fill="#080f1a"/>
+                <rect x="0" y="0" width="560" height="320" rx="2" fill="#111513"/>
                 <!-- Steel Can Walls -->
-                <path class="ct-part" data-part="can" d="M85 88 L85 300 L110 300 L110 110 C110 96 120 92 135 92 L135 76 C105 76 85 78 85 88 Z" fill="url(#steelGrad)" stroke="#94a3b8" stroke-width="1"/>
-                <path class="ct-part" data-part="can" d="M475 88 L475 300 L450 300 L450 110 C450 96 440 92 425 92 L425 76 C455 76 475 78 475 88 Z" fill="url(#steelGrad)" stroke="#94a3b8" stroke-width="1"/>
+                <path class="ct-part" data-part="can" d="M85 88 L85 300 L110 300 L110 110 C110 96 120 92 135 92 L135 76 C105 76 85 78 85 88 Z" fill="url(#steelGrad)" stroke="#a6aea0" stroke-width="1"/>
+                <path class="ct-part" data-part="can" d="M475 88 L475 300 L450 300 L450 110 C450 96 440 92 425 92 L425 76 C455 76 475 78 475 88 Z" fill="url(#steelGrad)" stroke="#a6aea0" stroke-width="1"/>
                 <!-- Insulating Gasket -->
-                <rect class="ct-part" data-part="gasket" x="112" y="88" width="24" height="44" rx="5" fill="#f59e0b" fill-opacity="0.32" stroke="#f59e0b" stroke-width="1.5"/>
-                <rect class="ct-part" data-part="gasket" x="424" y="88" width="24" height="44" rx="5" fill="#f59e0b" fill-opacity="0.32" stroke="#f59e0b" stroke-width="1.5"/>
+                <rect class="ct-part" data-part="gasket" x="112" y="88" width="24" height="44" rx="2" fill="#e5a93b" fill-opacity="0.35" stroke="#e5a93b" stroke-width="1.5"/>
+                <rect class="ct-part" data-part="gasket" x="424" y="88" width="24" height="44" rx="2" fill="#e5a93b" fill-opacity="0.35" stroke="#e5a93b" stroke-width="1.5"/>
                 <!-- Positive Terminal Cap -->
-                <path class="ct-part active" data-part="cap" d="M185 72 L205 40 L355 40 L375 72 Z" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="2"/>
+                <path class="ct-part active" data-part="cap" d="M185 72 L205 40 L355 40 L375 72 Z" fill="#f4f4ed" fill-opacity="0.22" stroke="#f4f4ed" stroke-width="2"/>
                 <!-- Top Cover Plate / PTC -->
-                <rect class="ct-part" data-part="ptc" x="140" y="72" width="280" height="16" rx="4" fill="#818cf8" fill-opacity="0.3" stroke="#818cf8" stroke-width="1.5"/>
+                <rect class="ct-part" data-part="ptc" x="140" y="72" width="280" height="16" rx="2" fill="#a6aea0" fill-opacity="0.28" stroke="#a6aea0" stroke-width="1.5"/>
                 <!-- Pressure-Relief Disk / CID -->
-                <path class="ct-part" data-part="cid" d="M142 96 Q280 120 418 96 L418 110 Q280 134 142 110 Z" fill="#f43f5e" fill-opacity="0.3" stroke="#f43f5e" stroke-width="2"/>
+                <path class="ct-part" data-part="cid" d="M142 96 Q280 120 418 96 L418 110 Q280 134 142 110 Z" fill="#e05a3a" fill-opacity="0.36" stroke="#e05a3a" stroke-width="2"/>
                 <!-- Positive Collector Tab -->
-                <path class="ct-part" data-part="tab" d="M268 122 L292 122 L292 146 L386 146 L386 160 L268 160 Z" fill="#2dd4bf" fill-opacity="0.35" stroke="#2dd4bf" stroke-width="2"/>
+                <path class="ct-part" data-part="tab" d="M268 122 L292 122 L292 146 L386 146 L386 160 L268 160 Z" fill="#d2ff00" fill-opacity="0.34" stroke="#d2ff00" stroke-width="2"/>
                 <!-- Jelly Roll -->
-                <rect class="ct-part" data-part="jelly" x="120" y="168" width="144" height="128" fill="url(#jellyPattern)" stroke="#475569" stroke-width="1.5"/>
-                <rect class="ct-part" data-part="jelly" x="296" y="168" width="144" height="128" fill="url(#jellyPattern)" stroke="#475569" stroke-width="1.5"/>
-                <rect x="268" y="168" width="24" height="128" fill="#0b1322" stroke="#334155" stroke-dasharray="3 3"/>
-                <text x="280" y="236" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace">Mandrel</text>
+                <rect class="ct-part" data-part="jelly" x="120" y="168" width="144" height="128" fill="url(#jellyPattern)" stroke="#687063" stroke-width="1.5"/>
+                <rect class="ct-part" data-part="jelly" x="296" y="168" width="144" height="128" fill="url(#jellyPattern)" stroke="#687063" stroke-width="1.5"/>
+                <rect x="268" y="168" width="24" height="128" fill="#181c16" stroke="#4a5246" stroke-dasharray="3 3"/>
+                <text x="280" y="236" text-anchor="middle" fill="#a6aea0" font-size="10" font-family="monospace">Mandrel</text>
 
                 <!-- Callout tags -->
-                <g font-family="monospace" font-size="11" fill="#cbd5e1">
-                  <text x="280" y="28" text-anchor="middle" fill="#38bdf8">Positive Terminal Cap</text>
-                  <text x="16" y="76" fill="#818cf8">Top Plate / PTC</text>
-                  <text x="16" y="114" fill="#f43f5e">CID / Vent Disk</text>
-                  <text x="456" y="156" fill="#2dd4bf">Collector Tab</text>
-                  <text x="16" y="220" fill="#94a3b8">Steel Can</text>
-                  <text x="456" y="220" fill="#94a3b8">Jelly Roll</text>
-                  <text x="16" y="306" fill="#64748b">Scale ≈ 2 mm · Axial CT Reference</text>
+                <g font-family="monospace" font-size="11" fill="#f4f4ed">
+                  <text x="280" y="28" text-anchor="middle" fill="#f4f4ed">Positive Terminal Cap</text>
+                  <text x="16" y="76" fill="#a6aea0">Top Plate / PTC</text>
+                  <text x="16" y="114" fill="#e05a3a">CID / Vent Disk</text>
+                  <text x="456" y="156" fill="#d2ff00">Collector Tab</text>
+                  <text x="16" y="220" fill="#a6aea0">Steel Can</text>
+                  <text x="456" y="220" fill="#a6aea0">Jelly Roll</text>
+                  <text x="16" y="306" fill="#777f71">Scale ≈ 2 mm · Axial CT Reference</text>
                 </g>
               </svg>
               <div class="ct-buttons" id="ctButtons">

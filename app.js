@@ -568,54 +568,54 @@
       return pad.t + ph - norm * ph;
     };
 
-    ctx.fillStyle = "#080f1a";
+    ctx.fillStyle = "#111513";
     ctx.fillRect(0, 0, W, H);
 
     // Horizontal grid + Left Y (Voltage) + Right Y (Temp)
     ctx.font = "11px ui-monospace, monospace";
     for (let v = 0; v <= 4; v++) {
       const y = yV(v);
-      ctx.strokeStyle = "rgba(148,163,184,0.1)";
+      ctx.strokeStyle = "rgba(244,244,237,0.1)";
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-      ctx.fillStyle = "#2dd4bf";
+      ctx.fillStyle = "#d2ff00";
       ctx.fillText(`${v}.0 V`, 8, y + 4);
     }
     [0, 120, 240, 360, 480].forEach((T) => {
       const y = yT(T);
-      ctx.fillStyle = "#f59e0b";
+      ctx.fillStyle = "#e5a93b";
       ctx.fillText(`${T}°C`, W - pad.r + 8, y + 4);
     });
 
     // Post-ADC overload zone shading
-    ctx.fillStyle = "rgba(244, 63, 94, 0.13)";
+    ctx.fillStyle = "rgba(224, 90, 58, 0.18)";
     ctx.fillRect(xOf(26.62), pad.t, xOf(27.5) - xOf(26.62), ph);
-    ctx.fillStyle = "rgba(14, 23, 38, 0.88)";
+    ctx.fillStyle = "#111513";
     ctx.fillRect(xOf(26.62) - 86, pad.t + 44, 80, 18);
-    ctx.strokeStyle = "rgba(244, 63, 94, 0.55)";
+    ctx.strokeStyle = "#e05a3a";
     ctx.strokeRect(xOf(26.62) - 86, pad.t + 44, 80, 18);
-    ctx.fillStyle = "rgba(244, 63, 94, 0.95)";
+    ctx.fillStyle = "#e05a3a";
     ctx.font = "bold 9px ui-monospace, monospace";
     ctx.fillText("ADC OVERLOAD", xOf(26.62) - 81, pad.t + 56);
 
     // Threshold line for T_max
     ctx.save();
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+    ctx.strokeStyle = "rgba(229, 169, 59, 0.5)";
     ctx.beginPath(); ctx.moveTo(pad.l, yT(m.tMax)); ctx.lineTo(W - pad.r, yT(m.tMax)); ctx.stroke();
-    ctx.fillStyle = "rgba(245, 158, 11, 0.85)";
+    ctx.fillStyle = "#e5a93b";
     ctx.fillText(`T_alarm ${m.tMax}°C`, pad.l + 6, yT(m.tMax) - 5);
     ctx.restore();
 
     // Event vertical guide lines (well-separated labels with zero overlap)
     const eventLines = [
-      { t: 19.65, label: "Drop 1 (19.6h)", color: "#f59e0b", dx: -92, dy: 14 },
-      { t: 23.65, label: "Drop 2 (23.6h)", color: "#f43f5e", dx: -92, dy: 30 },
+      { t: 19.65, label: "Drop 1 (19.6h)", color: "#e5a93b", dx: -92, dy: 14 },
+      { t: 23.65, label: "Drop 2 (23.6h)", color: "#e05a3a", dx: -92, dy: 30 },
     ];
     eventLines.forEach((ev) => {
       ctx.save();
       ctx.setLineDash([3, 3]);
       ctx.strokeStyle = ev.color;
-      ctx.globalAlpha = 0.65;
+      ctx.globalAlpha = 0.72;
       ctx.beginPath(); ctx.moveTo(xOf(ev.t), pad.t); ctx.lineTo(xOf(ev.t), pad.t + ph); ctx.stroke();
       ctx.restore();
       ctx.fillStyle = ev.color;
@@ -630,8 +630,8 @@
         const x = xOf(p.t), y = yShr(p.shr);
         idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = "rgba(129, 140, 248, 0.65)";
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "rgba(244, 244, 237, 0.5)";
+      ctx.lineWidth = 1.5;
       ctx.stroke();
     }
 
@@ -641,7 +641,7 @@
       const x = xOf(p.t), y = yT(p.T);
       idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     });
-    ctx.strokeStyle = "#f59e0b";
+    ctx.strokeStyle = "#e5a93b";
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -653,7 +653,7 @@
       const x = xOf(p.t), y = yV(p.v);
       if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
     });
-    ctx.strokeStyle = "#2dd4bf";
+    ctx.strokeStyle = "#d2ff00";
     ctx.lineWidth = 2.6;
     ctx.stroke();
 
@@ -664,7 +664,7 @@
     ctx.moveTo(xOf(26.62), yV(3.35));
     ctx.lineTo(xOf(26.72), yV(0.16));
     ctx.lineTo(xOf(27.5), yV(0.15));
-    ctx.strokeStyle = "#64748b";
+    ctx.strokeStyle = "#889182";
     ctx.lineWidth = 1.6;
     ctx.stroke();
     ctx.restore();
@@ -672,7 +672,7 @@
     // Current scrubber cursor
     const cur = interpolateARC(currentTime);
     const cx = xOf(cur.t);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+    ctx.strokeStyle = "rgba(244, 244, 237, 0.55)";
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, pad.t + ph); ctx.stroke();
 
@@ -680,13 +680,13 @@
     const drawPt = (x, y, fill) => {
       ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2);
       ctx.fillStyle = fill; ctx.fill();
-      ctx.strokeStyle = "#080f1a"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = "#111513"; ctx.lineWidth = 2; ctx.stroke();
     };
-    drawPt(cx, yT(cur.T), "#f59e0b");
-    if (cur.t <= 26.62) drawPt(cx, yV(cur.v), "#2dd4bf");
+    drawPt(cx, yT(cur.T), "#e5a93b");
+    if (cur.t <= 26.62) drawPt(cx, yV(cur.v), "#d2ff00");
 
     // X-axis labels
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#a6aea0";
     ctx.font = "11px ui-monospace, monospace";
     [0, 4, 8, 12, 16, 20, 24, 27].forEach((hr) => {
       ctx.fillText(`${hr}h`, xOf(hr) - 9, H - 12);
@@ -804,11 +804,11 @@
     const xOf = (deg) => pad.l + ((deg - 5) / 75) * pw;
     const yOf = (val) => pad.t + ph - (val / 120) * ph;
 
-    ctx.fillStyle = "#080f1a"; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = "rgba(148,163,184,0.1)";
+    ctx.fillStyle = "#111513"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(244,244,237,0.1)";
     [0, 25, 50, 75, 100].forEach((v) => {
       ctx.beginPath(); ctx.moveTo(pad.l, yOf(v)); ctx.lineTo(W - pad.r, yOf(v)); ctx.stroke();
-      ctx.fillStyle = "#64748b"; ctx.font = "10px monospace";
+      ctx.fillStyle = "#a6aea0"; ctx.font = "10px monospace";
       ctx.fillText(`${v}`, 14, yOf(v) + 3);
     });
 
@@ -823,32 +823,32 @@
       const x = xOf(deg), y = yOf(val);
       deg === 5 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = "#f4f4ed"; ctx.lineWidth = 1.6; ctx.stroke();
 
     if (!subBg) {
       ctx.save(); ctx.setLineDash([4, 3]);
       ctx.beginPath(); ctx.moveTo(xOf(5), yOf(6)); ctx.lineTo(xOf(80), yOf(50));
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.strokeStyle = "#e5a93b"; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.restore();
     }
 
     // Reference sticks
     if (showLmfp) {
-      ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#d2ff00"; ctx.lineWidth = 1.5;
       lmfpPeaks.forEach(([p]) => {
         ctx.beginPath(); ctx.moveTo(xOf(p), H - 28); ctx.lineTo(xOf(p), H - 19); ctx.stroke();
       });
     }
     if (showNmc) {
-      ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "#e05a3a"; ctx.lineWidth = 1.5;
       nmcPeaks.forEach(([p]) => {
         ctx.beginPath(); ctx.moveTo(xOf(p), H - 16); ctx.lineTo(xOf(p), H - 7); ctx.stroke();
       });
     }
 
-    ctx.fillStyle = "#94a3b8"; ctx.font = "10px monospace";
+    ctx.fillStyle = "#a6aea0"; ctx.font = "10px monospace";
     [10, 20, 30, 40, 50, 60, 70, 80].forEach((d) => ctx.fillText(`${d}°`, xOf(d) - 7, H - 31));
-    ctx.fillStyle = "#2dd4bf"; ctx.fillText("35.6° max", xOf(35.6) + 5, yOf(subBg ? 100 : 88));
+    ctx.fillStyle = "#d2ff00"; ctx.fillText("35.6° max", xOf(35.6) + 5, yOf(subBg ? 100 : 88));
   }
   ["xrdBgToggle", "xrdLmfpToggle", "xrdNmcToggle"].forEach((id) => document.getElementById(id).addEventListener("change", drawXRD));
 
@@ -864,7 +864,7 @@
 
     const pad = { l: 50, r: 22, t: 22, b: 36 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-    ctx.fillStyle = "#080f1a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#111513"; ctx.fillRect(0, 0, W, H);
     ctx.font = "10px monospace";
 
     if (dscMode === "hold") {
@@ -874,41 +874,41 @@
       const yOf = (q) => pad.t + ph - ((q - 4.7) / 1.6) * ph;
 
       [4.8, 5.2, 5.6, 6.0].forEach((q) => {
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, yOf(q)); ctx.lineTo(W - pad.r, yOf(q)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${q.toFixed(1)} mW`, 4, yOf(q) + 3);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${q.toFixed(1)} mW`, 4, yOf(q) + 3);
       });
 
       ctx.beginPath();
       pts.forEach(([t, q], i) => (i === 0 ? ctx.moveTo(xOf(t), yOf(q)) : ctx.lineTo(xOf(t), yOf(q))));
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.strokeStyle = "#d2ff00"; ctx.lineWidth = 2.4; ctx.stroke();
 
       pts.forEach(([t, q]) => {
         ctx.beginPath(); ctx.arc(xOf(t), yOf(q), 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#f59e0b"; ctx.fill();
-        ctx.fillStyle = "#e2e8f0"; ctx.fillText(`${q.toFixed(2)}`, xOf(t) - 12, yOf(q) - 10);
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${t}°C`, xOf(t) - 12, H - 12);
+        ctx.fillStyle = "#d2ff00"; ctx.fill();
+        ctx.fillStyle = "#f4f4ed"; ctx.fillText(`${q.toFixed(2)}`, xOf(t) - 12, yOf(q) - 10);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${t}°C`, xOf(t) - 12, H - 12);
       });
     } else {
       // Cooling 120 -> 29.3 °C (Fig 4.8: crosses 0 at ~82°C and ~45°C, min ~-2.2 mW at 62°C)
       const pts = [[120, 6.8], [115, 1.4], [108, 1.7], [95, 0.9], [82, 0.0], [62, -2.2], [45, 0.0], [29.3, 4.5]];
-      const xOf = (t) => pad.l + ((125 - t) / 100) * pw; // Cooling left-to-right (125 -> 25°C)
+      const xOf = (t) => pad.l + ((125 - t) / 100) * pw;
       const yOf = (q) => pad.t + ph - ((q + 3.5) / 11.5) * ph;
 
       [-2, 0, 2, 4, 6].forEach((q) => {
-        ctx.strokeStyle = q === 0 ? "rgba(45,212,191,0.4)" : "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = q === 0 ? "rgba(210,255,0,0.45)" : "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, yOf(q)); ctx.lineTo(W - pad.r, yOf(q)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${q} mW`, 8, yOf(q) + 3);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${q} mW`, 8, yOf(q) + 3);
       });
 
       ctx.beginPath();
       pts.forEach(([t, q], i) => (i === 0 ? ctx.moveTo(xOf(t), yOf(q)) : ctx.lineTo(xOf(t), yOf(q))));
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.strokeStyle = "#f4f4ed"; ctx.lineWidth = 2.4; ctx.stroke();
 
       [120, 100, 80, 60, 40].forEach((t) => {
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${t}°C`, xOf(t) - 12, H - 12);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${t}°C`, xOf(t) - 12, H - 12);
       });
-      ctx.fillStyle = "#2dd4bf";
+      ctx.fillStyle = "#d2ff00";
       ctx.fillText("Zero crossing (~82°C)", xOf(82) - 20, yOf(0) - 10);
       ctx.fillText("Zero crossing (~45°C)", xOf(45) - 48, yOf(0) + 16);
     }
@@ -937,12 +937,12 @@
     const xOf = (min) => pad.l + (min / 100) * pw;
     const yOf = (mg) => pad.t + ph - ((mg - 8.20) / 0.32) * ph;
 
-    ctx.fillStyle = "#080f1a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#111513"; ctx.fillRect(0, 0, W, H);
     ctx.font = "10px monospace";
     [8.20, 8.28, 8.36, 8.44, 8.50].forEach((mg) => {
-      ctx.strokeStyle = "rgba(148,163,184,0.1)";
+      ctx.strokeStyle = "rgba(244,244,237,0.1)";
       ctx.beginPath(); ctx.moveTo(pad.l, yOf(mg)); ctx.lineTo(W - pad.r, yOf(mg)); ctx.stroke();
-      ctx.fillStyle = "#94a3b8"; ctx.fillText(`${mg.toFixed(2)}mg`, 4, yOf(mg) + 3);
+      ctx.fillStyle = "#a6aea0"; ctx.fillText(`${mg.toFixed(2)}mg`, 4, yOf(mg) + 3);
     });
 
     const pts = [
@@ -951,19 +951,19 @@
     ];
     ctx.beginPath();
     pts.forEach(([t, m], i) => (i === 0 ? ctx.moveTo(xOf(t), yOf(m)) : ctx.lineTo(xOf(t), yOf(m))));
-    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.strokeStyle = "#f4f4ed"; ctx.lineWidth = 2.4; ctx.stroke();
 
     // Highlight 36 min and 68 min steps
     [[36, 8.342, "Step ~36 min"], [68, 8.275, "Step ~68 min (106→111°C)"]].forEach(([t, m, lbl]) => {
-      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = "#f59e0b";
+      ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = "#d2ff00";
       ctx.beginPath(); ctx.moveTo(xOf(t), pad.t); ctx.lineTo(xOf(t), pad.t + ph); ctx.stroke();
       ctx.restore();
-      ctx.beginPath(); ctx.arc(xOf(t), yOf(m), 4.5, 0, Math.PI * 2); ctx.fillStyle = "#f59e0b"; ctx.fill();
-      ctx.fillStyle = "#f59e0b"; ctx.fillText(lbl, xOf(t) + 6, yOf(m) - 8);
+      ctx.beginPath(); ctx.arc(xOf(t), yOf(m), 4.5, 0, Math.PI * 2); ctx.fillStyle = "#d2ff00"; ctx.fill();
+      ctx.fillStyle = "#d2ff00"; ctx.fillText(lbl, xOf(t) + 6, yOf(m) - 8);
     });
 
     [0, 20, 40, 60, 80, 100].forEach((m) => {
-      ctx.fillStyle = "#94a3b8"; ctx.fillText(`${m}m`, xOf(m) - 8, H - 12);
+      ctx.fillStyle = "#a6aea0"; ctx.fillText(`${m}m`, xOf(m) - 8, H - 12);
     });
   }
 
@@ -979,7 +979,7 @@
 
     const pad = { l: 54, r: 20, t: 22, b: 36 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-    ctx.fillStyle = "#080f1a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#111513"; ctx.fillRect(0, 0, W, H);
     ctx.font = "10px monospace";
 
     if (vtMode === "vt") {
@@ -988,19 +988,19 @@
       const xOf = (T) => pad.l + ((T - 30) / 160) * pw;
       const yOf = (v) => pad.t + ph - (v / 4.5) * ph;
       [0, 1, 2, 3, 4].forEach((v) => {
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, yOf(v)); ctx.lineTo(W - pad.r, yOf(v)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${v} V`, 14, yOf(v) + 3);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${v} V`, 14, yOf(v) + 3);
       });
       ctx.beginPath();
       pts.forEach(([T, v], i) => (i === 0 ? ctx.moveTo(xOf(T), yOf(v)) : ctx.lineTo(xOf(T), yOf(v))));
-      ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.strokeStyle = "#d2ff00"; ctx.lineWidth = 2.4; ctx.stroke();
 
-      ctx.fillStyle = "#f59e0b"; ctx.fillText("Drop 1 (~110°C)", xOf(110) - 85, yOf(2.6));
-      ctx.fillStyle = "#f43f5e"; ctx.fillText("Drop 2 (~128°C)", xOf(128) + 8, yOf(0.32));
-      ctx.fillStyle = "#38bdf8"; ctx.fillText("Recovery (~150°C)", xOf(148) - 24, yOf(3.7));
+      ctx.fillStyle = "#e5a93b"; ctx.fillText("Drop 1 (~110°C)", xOf(110) - 85, yOf(2.6));
+      ctx.fillStyle = "#e05a3a"; ctx.fillText("Drop 2 (~128°C)", xOf(128) + 8, yOf(0.32));
+      ctx.fillStyle = "#f4f4ed"; ctx.fillText("Recovery (~150°C)", xOf(148) - 24, yOf(3.7));
       [30, 50, 70, 90, 110, 130, 150, 170, 190].forEach((T) => {
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${T}°`, xOf(T) - 9, H - 12);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${T}°`, xOf(T) - 9, H - 12);
       });
     } else {
       // Log dT/dt vs T (90 -> 450 °C, Fig 4.15)
@@ -1008,18 +1008,18 @@
       const xOf = (T) => pad.l + ((T - 90) / 370) * pw;
       const yOf = (r) => pad.t + ph - ((Math.log10(r) + 2) / 5.5) * ph;
       [0.01, 0.1, 1, 10, 100, 1000].forEach((r) => {
-        ctx.strokeStyle = "rgba(148,163,184,0.1)";
+        ctx.strokeStyle = "rgba(244,244,237,0.1)";
         ctx.beginPath(); ctx.moveTo(pad.l, yOf(r)); ctx.lineTo(W - pad.r, yOf(r)); ctx.stroke();
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${r}`, 10, yOf(r) + 3);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${r}`, 10, yOf(r) + 3);
       });
       ctx.beginPath();
       pts.forEach(([T, r], i) => (i === 0 ? ctx.moveTo(xOf(T), yOf(r)) : ctx.lineTo(xOf(T), yOf(r))));
-      ctx.strokeStyle = "#f43f5e"; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.strokeStyle = "#e05a3a"; ctx.lineWidth = 2.4; ctx.stroke();
 
       [90, 150, 210, 270, 330, 390, 450].forEach((T) => {
-        ctx.fillStyle = "#94a3b8"; ctx.fillText(`${T}°C`, xOf(T) - 12, H - 12);
+        ctx.fillStyle = "#a6aea0"; ctx.fillText(`${T}°C`, xOf(T) - 12, H - 12);
       });
-      ctx.fillStyle = "#f43f5e"; ctx.fillText(">1000 °C/min (Runaway)", xOf(255), yOf(1800) + 12);
+      ctx.fillStyle = "#e05a3a"; ctx.fillText(">1000 °C/min (Runaway)", xOf(255), yOf(1800) + 12);
     }
   }
   document.querySelectorAll("[data-vt-mode]").forEach((btn) => {
@@ -1167,19 +1167,19 @@
     const yV = (v) => pad.t + ph - (Math.max(0, v) / vMax) * ph;
     const yT = (T) => pad.t + ph - (Math.max(0, T) / Tmax) * ph;
 
-    ctx.fillStyle = "#080f1a"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#111513"; ctx.fillRect(0, 0, W, H);
     ctx.font = "10px monospace";
     for (let i = 0; i <= 4; i++) {
       const y = pad.t + (ph / 4) * i;
-      ctx.strokeStyle = "rgba(148,163,184,0.1)";
+      ctx.strokeStyle = "rgba(244,244,237,0.1)";
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
-      ctx.fillStyle = "#2dd4bf"; ctx.fillText(`${(vMax * (1 - i / 4)).toFixed(1)}V`, 6, y + 3);
-      ctx.fillStyle = "#f59e0b"; ctx.fillText(`${(Tmax * (1 - i / 4)).toFixed(0)}°C`, W - pad.r + 6, y + 3);
+      ctx.fillStyle = "#d2ff00"; ctx.fillText(`${(vMax * (1 - i / 4)).toFixed(1)}V`, 6, y + 3);
+      ctx.fillStyle = "#e5a93b"; ctx.fillText(`${(Tmax * (1 - i / 4)).toFixed(0)}°C`, W - pad.r + 6, y + 3);
     }
 
     // Event verticals
     events.forEach((ev) => {
-      const col = ev.type === "drop" ? "#f43f5e" : ev.type === "recovery" ? "#38bdf8" : "#2dd4bf";
+      const col = ev.type === "drop" ? "#e05a3a" : ev.type === "recovery" ? "#f4f4ed" : "#d2ff00";
       ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = col;
       ctx.beginPath(); ctx.moveTo(xOf(ev.t), pad.t); ctx.lineTo(xOf(ev.t), pad.t + ph); ctx.stroke();
       ctx.restore();
@@ -1188,24 +1188,24 @@
     // Temp
     ctx.beginPath();
     rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(r.t), yT(r.T)) : ctx.lineTo(xOf(r.t), yT(r.T))));
-    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.strokeStyle = "#e5a93b"; ctx.lineWidth = 1.8; ctx.stroke();
 
     // Voltage
     ctx.beginPath();
     rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(r.t), yV(r.v)) : ctx.lineTo(xOf(r.t), yV(r.v))));
-    ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.strokeStyle = "#d2ff00"; ctx.lineWidth = 2.2; ctx.stroke();
 
     // Event dots
     events.forEach((ev) => {
       if (ev.type === "thermal") return;
       ctx.beginPath(); ctx.arc(xOf(ev.t), yV(ev.postV), 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = ev.type === "drop" ? "#f43f5e" : "#38bdf8"; ctx.fill();
+      ctx.fillStyle = ev.type === "drop" ? "#e05a3a" : "#f4f4ed"; ctx.fill();
     });
 
     // X ticks
     for (let i = 0; i <= 5; i++) {
       const tv = tMin + ((tMax - tMin) / 5) * i;
-      ctx.fillStyle = "#94a3b8"; ctx.fillText(`${tv.toFixed(1)}h`, xOf(tv) - 10, H - 10);
+      ctx.fillStyle = "#a6aea0"; ctx.fillText(`${tv.toFixed(1)}h`, xOf(tv) - 10, H - 10);
     }
   }
 
