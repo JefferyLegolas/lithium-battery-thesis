@@ -7,16 +7,17 @@
   <meta name="description" content="UCL MSc Research Project by Tianli Shi: Anomalous voltage responses preceding thermal runaway in cylindrical BAK B18650CX-20M lithium-ion cells, interactive BMS phased warning simulator, and client-side ARC CSV detector." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23111718'/%3E%3Cpath d='M12 20 H28 L31 38 L40 39 L43 52 L50 26 L54 50' stroke='%23d2ff00' stroke-width='4.5' fill='none' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./motion-pack.css" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <!-- Topbar -->
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <div class="brand-wrap">
-        <a class="back-hub" data-site-link="hub" href="https://jefferylegolas.github.io/" data-i18n="backHub">← 总主页</a>
-        <a href="#top" class="brand">
+        <a class="back-hub" data-magnetic data-site-link="hub" href="https://jefferylegolas.github.io/" data-i18n="backHub">← 总主页</a>
+        <a href="#top" class="brand" data-magnetic>
           <strong>Tianli Shi · 史天立</strong>
           <small data-i18n="brandSub">UCL Battery Safety Interactive Lab</small>
         </a>
@@ -34,22 +35,25 @@
           <span class="lang-pill" data-lang-label="zh">中</span>
           <span class="lang-pill active" data-lang-label="en">EN</span>
         </button>
-        <a class="btn btn-ghost btn-sm" href="./thesis.pdf" target="_blank" rel="noopener" data-i18n="navPdf">论文 PDF ↗</a>
-        <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/lithium-battery-thesis" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost btn-sm" data-magnetic href="./thesis.pdf" target="_blank" rel="noopener" data-i18n="navPdf">论文 PDF ↗</a>
+        <a class="btn btn-ghost btn-sm" data-magnetic href="https://github.com/JefferyLegolas/lithium-battery-thesis" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <!-- Hero + Study Boundary -->
-    <section class="hero">
+    <section class="hero" data-section-label="01 / HERO" data-nav-theme="light" data-hero-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-170">PRE-RUNAWAY // ARC</span>
+      </div>
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy" data-parallax="-14">
           <div class="eyebrow">
             <span class="dot-live"></span>
             <span data-i18n="heroEyebrow">UCL 化学工程系 · 电化学推进系统硕士研究项目（2026）</span>
           </div>
-          <h1 data-i18n="heroTitle">
+          <h1 data-i18n="heroTitle" data-kinetic-text>
             在热失控爆发前 <span class="accent-teal">7 小时</span> 捕捉信号：圆柱锂电池异常电压响应与 BMS 多信号预警实验室
           </h1>
           <p class="hero-lead" data-i18n="heroLead">
@@ -61,18 +65,18 @@
             <span><strong data-i18n="metaCellL">样品：</strong>BAK B18650CX-20M · 2050 mAh · 3.6 V</span>
           </div>
           <div class="hero-cta">
-            <a href="#simulator" class="btn btn-primary" data-i18n="ctaSim">启动 BMS 预警交互回放 ↓</a>
-            <a href="#csv-tool" class="btn btn-secondary" data-i18n="ctaTool">上传 CSV 检测你的电池数据</a>
-            <a href="./thesis.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="ctaPdf">阅读完整论文 PDF ↗</a>
+            <a href="#simulator" class="btn btn-primary" data-magnetic data-i18n="ctaSim">启动 BMS 预警交互回放 ↓</a>
+            <a href="#csv-tool" class="btn btn-secondary" data-magnetic data-i18n="ctaTool">上传 CSV 检测你的电池数据</a>
+            <a href="./thesis.pdf" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic data-i18n="ctaPdf">阅读完整论文 PDF ↗</a>
           </div>
         </div>
 
         <!-- Study Boundary Box (Retains strict scientific credibility) -->
-        <aside class="boundary-card">
+        <aside class="boundary-card km-chamfer-dark" data-curtain="diag" data-parallax="18" data-tilt data-tilt-max="3.2" data-hover-preview data-preview-code="SCOPE // BTC130" data-preview-metric="VALID &lt; 26.6 h · 100% SOC" data-preview-tag="DATA BOUNDARY">
           <div class="boundary-head">
             <span class="badge badge-amber" data-i18n="bndTag">STUDY &amp; DATA BOUNDARY · 研究边界声明</span>
           </div>
-          <ul class="boundary-list">
+          <ul class="boundary-list" data-timeline-rail data-stagger>
             <li>
               <strong data-i18n="bnd1T">电芯与工况范围</strong>
               <span data-i18n="bnd1D">探索性单电芯 ARC 绝热测试（100% SOC BAK B18650CX-20M，50 °C 起步 HWS，5 °C/步，自放热阈值 0.02 °C/min）；结论不直接外推至所有化学体系或 SOC。</span>
@@ -90,56 +94,59 @@
       </div>
 
       <!-- KPI Strip -->
-      <div class="container kpi-strip">
-        <div class="kpi-card">
+      <div class="container kpi-strip" data-grid-focus data-stagger>
+        <div class="kpi-card" data-hover-preview data-preview-code="DROP-01 // 19.6 h" data-preview-metric="3.98 → 2.48 V · ≈110 °C" data-preview-tag="ARC TELEMETRY">
           <span class="kpi-label" data-i18n="k1L">首次离散压降 · Drop 1</span>
-          <strong class="kpi-val accent-amber">3.98 → 2.48 V</strong>
+          <strong class="kpi-val accent-amber" data-countup>3.98 → 2.48 V</strong>
           <span class="kpi-sub" data-i18n="k1S">≈19.6 h · ≈110 °C · 无同步温升尖峰</span>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card" data-hover-preview data-preview-code="DROP-02 // 23.6 h" data-preview-metric="2.25 → 0.20 V · -91%" data-preview-tag="DEEP COLLAPSE">
           <span class="kpi-label" data-i18n="k2L">二次深度压降 · Drop 2</span>
-          <strong class="kpi-val accent-rose">2.25 → 0.20 V</strong>
+          <strong class="kpi-val accent-rose" data-countup>2.25 → 0.20 V</strong>
           <span class="kpi-sub" data-i18n="k2S">≈23.6 h · ≈125–130 °C · 降幅约 91%</span>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card" data-hover-preview data-preview-code="RECOV // 26.2 h" data-preview-metric="+3.2 V REBOUND → 3.45 V" data-preview-tag="NON-MONOTONIC">
           <span class="kpi-label" data-i18n="k3L">异常非单调回升 · Recovery</span>
-          <strong class="kpi-val accent-sky">0.20 → 3.45 V</strong>
+          <strong class="kpi-val accent-sky" data-countup>0.20 → 3.45 V</strong>
           <span class="kpi-sub" data-i18n="k3S">≈23.7–26.2 h · 回升 ≈3.2 V（排除永久硬短路）</span>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-card" data-hover-preview data-preview-code="PEAK-TR // 26.7 h" data-preview-metric="450 °C · &gt;1000 °C/min" data-preview-tag="~7.1 h LEAD">
           <span class="kpi-label" data-i18n="k4L">最终热失控峰值 · Peak TR</span>
-          <strong class="kpi-val accent-teal">450 °C · &gt;1000 °C/min</strong>
+          <strong class="kpi-val accent-teal" data-countup>450 °C · &gt;1000 °C/min</strong>
           <span class="kpi-sub" data-i18n="k4S">≈26.7 h · 相对 Drop 1 提前约 7.1 小时</span>
         </div>
       </div>
     </section>
 
     <!-- Interactive Module 1: ARC Multi-Signal Replay & BMS Phased Warning Simulator -->
-    <section id="simulator" class="section section-alt">
+    <section id="simulator" class="section section-alt" data-section-label="02 / SIMULATOR" data-nav-theme="dark" data-divider-wipe data-dark-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="170">BMS EARLY WARNING</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">INTERACTIVE SIMULATOR · MODULE 01</span>
-            <h2 data-i18n="simTitle">ARC 电压-温度时序回放 &amp; BMS 分级预警策略对比</h2>
+            <h2 data-i18n="simTitle" data-kinetic-text>ARC 电压-温度时序回放 &amp; BMS 分级预警策略对比</h2>
             <p class="section-desc" data-i18n="simDesc">
               拖动下方时间轴或点击关键事件节点，实时对比「传统单一温度阈值报警」与论文提出的「V + dV/dt + T + dT/dt 多信号分级预警框架」在预警提前量与抗误判能力上的差异。
             </p>
           </div>
-          <div class="jump-pills">
-            <button type="button" class="pill-btn" data-jump="10" data-i18n="jBase">稳态基线 10h</button>
-            <button type="button" class="pill-btn amber" data-jump="19.65">Drop 1 · 19.6h</button>
-            <button type="button" class="pill-btn rose" data-jump="23.65">Drop 2 · 23.6h</button>
-            <button type="button" class="pill-btn sky" data-jump="26.1" data-i18n="jRec">回升峰值 26.1h</button>
-            <button type="button" class="pill-btn" data-jump="26.75" data-i18n="jTr">过载与失控 26.7h</button>
+          <div class="jump-pills" data-stagger>
+            <button type="button" class="pill-btn" data-magnetic data-jump="10" data-i18n="jBase">稳态基线 10h</button>
+            <button type="button" class="pill-btn amber" data-magnetic data-jump="19.65">Drop 1 · 19.6h</button>
+            <button type="button" class="pill-btn rose" data-magnetic data-jump="23.65">Drop 2 · 23.6h</button>
+            <button type="button" class="pill-btn sky" data-magnetic data-jump="26.1" data-i18n="jRec">回升峰值 26.1h</button>
+            <button type="button" class="pill-btn" data-magnetic data-jump="26.75" data-i18n="jTr">过载与失控 26.7h</button>
           </div>
         </div>
 
         <div class="sim-layout">
           <!-- Left: Main Interactive Chart -->
-          <div class="sim-chart-panel">
+          <div class="sim-chart-panel" data-curtain="up">
             <div class="chart-toolbar">
               <div class="toolbar-left">
-                <button id="playBtn" class="btn btn-primary btn-sm" type="button" data-i18n="btnPlay">▶ 自动回放</button>
+                <button id="playBtn" class="btn btn-primary btn-sm" data-magnetic type="button" data-i18n="btnPlay">▶ 自动回放</button>
                 <label class="toggle-check">
                   <input id="showShrToggle" type="checkbox" checked />
                   <span data-i18n="chkShr">叠加自放热率 dT/dt（对数）</span>
@@ -171,15 +178,15 @@
 
           <!-- Right: BMS Comparison & Threshold Controls -->
           <aside class="bms-panel">
-            <div class="bms-stage-box" id="stageNarrative">
+            <div class="bms-stage-box km-chamfer-dark" id="stageNarrative" data-curtain="left" data-tilt data-tilt-max="2.8">
               <div class="stage-chip" id="stageBadge">DROP 2 · 23.6 h</div>
               <h3 id="stageTitle">二次深度压降（2.25 → 0.20 V）</h3>
               <p id="stageDesc">表面温度约 125–130 °C，远未进入剧烈热失控，但电压瞬跌 91%，随后非单调回升至 3.45 V。</p>
             </div>
 
             <!-- Live BMS State Comparison -->
-            <div class="bms-compare">
-              <div class="bms-card" id="bmsProposedCard">
+            <div class="bms-compare" data-grid-focus data-stagger>
+              <div class="bms-card km-chamfer-dark" id="bmsProposedCard" data-vel-skew data-tilt data-tilt-max="3.2" data-hover-preview data-preview-code="BMS // MULTI-SIG" data-preview-metric="V + dV/dt + T + dT/dt" data-preview-tag="L1–L3 PHASED">
                 <div class="bms-card-head">
                   <span data-i18n="bmsPropName">论文多信号分级 BMS</span>
                   <span class="state-pill" id="propStatePill">L2 升级告警</span>
@@ -191,7 +198,7 @@
                 <p class="bms-note" id="propNote">捕获离散压降并标记 CID / 局部短路歧义，避免将短暂失联误判为已安全断路。</p>
               </div>
 
-              <div class="bms-card" id="bmsTempCard">
+              <div class="bms-card km-chamfer-dark" id="bmsTempCard" data-vel-skew data-tilt data-tilt-max="3.2" data-hover-preview data-preview-code="BMS // BASELINE" data-preview-metric="SINGLE T_max THRESHOLD" data-preview-tag="LEGACY COMPARE">
                 <div class="bms-card-head">
                   <span data-i18n="bmsTempName">传统单一温度阈值 BMS</span>
                   <span class="state-pill" id="tempStatePill">未触发报警</span>
@@ -226,28 +233,31 @@
     </section>
 
     <!-- Interactive Module 2: Tabbed Multi-Modal Supporting Evidence -->
-    <section id="evidence" class="section">
+    <section id="evidence" class="section" data-section-label="03 / EVIDENCE" data-nav-theme="light" data-divider-wipe>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-170">X-RAY CT · XRD · DSC</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">MULTI-TECHNIQUE CHARACTERIZATION · MODULE 02</span>
-            <h2 data-i18n="evTitle">五维联用表征交互看板（告别 15 张静态图刷屏）</h2>
+            <h2 data-i18n="evTitle" data-kinetic-text>五维联用表征交互看板（告别 15 张静态图刷屏）</h2>
             <p class="section-desc" data-i18n="evDesc">
               按表征技术分 Tab 交互检视论文第 4 章的核心结构、晶相与热分析证据——每项数据均严格对应原始硕士论文实测结果。
             </p>
           </div>
           <div class="tab-bar" role="tablist">
-            <button type="button" class="tab-btn active" data-tab="ct" data-i18n="tabCt">X-ray CT</button>
-            <button type="button" class="tab-btn" data-tab="xrd" data-i18n="tabXrd">XRD Phases</button>
-            <button type="button" class="tab-btn" data-tab="dsc" data-i18n="tabDsc">Stepped DSC</button>
-            <button type="button" class="tab-btn" data-tab="tga" data-i18n="tabTga">TGA Mass Loss</button>
-            <button type="button" class="tab-btn" data-tab="vt" data-i18n="tabVt">ARC V–T &amp; dT/dt</button>
+            <button type="button" class="tab-btn active" data-magnetic data-tab="ct" data-i18n="tabCt">X-ray CT</button>
+            <button type="button" class="tab-btn" data-magnetic data-tab="xrd" data-i18n="tabXrd">XRD Phases</button>
+            <button type="button" class="tab-btn" data-magnetic data-tab="dsc" data-i18n="tabDsc">Stepped DSC</button>
+            <button type="button" class="tab-btn" data-magnetic data-tab="tga" data-i18n="tabTga">TGA Mass Loss</button>
+            <button type="button" class="tab-btn" data-magnetic data-tab="vt" data-i18n="tabVt">ARC V–T &amp; dT/dt</button>
           </div>
         </div>
 
         <!-- Tab 1: X-ray CT Interactive Positive End-Cap Anatomy -->
         <div class="tab-panel active" id="tab-ct">
-          <div class="ev-grid">
+          <div class="ev-grid" data-curtain="up">
             <div class="ev-visual">
               <svg id="ctSvg" viewBox="0 0 560 320" class="ct-svg" role="img" aria-label="Interactive axial CT schematic of 18650 positive end-cap">
                 <defs>
@@ -402,16 +412,19 @@
     </section>
 
     <!-- Module 3: Table 4.1 & Competing Mechanisms -->
-    <section id="mechanisms" class="section section-alt">
+    <section id="mechanisms" class="section section-alt" data-section-label="04 / MECHANISMS" data-nav-theme="dark" data-divider-wipe data-dark-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="170">THERMAL DIAGNOSTICS</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">MECHANISTIC DISCRIMINATION &amp; TABLE 4.1 · MODULE 03</span>
-            <h2 data-i18n="mechTitle">五阶段完整实测数据表与三大竞争机理解析</h2>
+            <h2 data-i18n="mechTitle" data-kinetic-text>五阶段完整实测数据表与三大竞争机理解析</h2>
           </div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" data-curtain="up" data-stage-rail>
           <table class="data-table">
             <thead>
               <tr>
@@ -426,40 +439,40 @@
             <tbody>
               <tr>
                 <td><strong class="accent-amber">Drop 1</strong></td>
-                <td class="mono">≈ 19.6</td>
-                <td class="mono">≈ 3.98 V</td>
-                <td class="mono">≈ 2.45–2.50 V</td>
+                <td class="mono" data-countup>≈ 19.6</td>
+                <td class="mono" data-countup>≈ 3.98 V</td>
+                <td class="mono" data-countup>≈ 2.45–2.50 V</td>
                 <td data-i18n="tb1R">瞬降 ≈1.5 V（37–38%），后维持稳定非零电压</td>
                 <td data-i18n="tb1T">≈ 110 °C；缓慢自放热</td>
               </tr>
               <tr>
                 <td data-i18n="tb2E">Drop 1 后稳定期</td>
-                <td class="mono">≈ 19.7–23.6</td>
-                <td class="mono">≈ 2.50 V</td>
-                <td class="mono">≈ 2.25–2.40 V</td>
+                <td class="mono" data-countup>≈ 19.7–23.6</td>
+                <td class="mono" data-countup>≈ 2.50 V</td>
+                <td class="mono" data-countup>≈ 2.25–2.40 V</td>
                 <td data-i18n="tb2R">轻微回弹后缓慢渐降</td>
                 <td data-i18n="tb2T">自放热率逐步升高</td>
               </tr>
               <tr>
                 <td><strong class="accent-rose">Drop 2</strong></td>
-                <td class="mono">≈ 23.6</td>
-                <td class="mono">≈ 2.25 V</td>
-                <td class="mono">≈ 0.20 V</td>
+                <td class="mono" data-countup>≈ 23.6</td>
+                <td class="mono" data-countup>≈ 2.25 V</td>
+                <td class="mono" data-countup>≈ 0.20 V</td>
                 <td data-i18n="tb3R">瞬降 ≈2.05 V（≈91%），短暂逼近零点</td>
                 <td data-i18n="tb3T">≈ 125–130 °C；剧烈温升前夕</td>
               </tr>
               <tr>
                 <td><strong class="accent-sky" data-i18n="tb4E">Drop 2 后异常回升</strong></td>
-                <td class="mono">≈ 23.7–26.2</td>
-                <td class="mono">≈ 0.20 V</td>
-                <td class="mono">≈ 3.4–3.5 V (max)</td>
+                <td class="mono" data-countup>≈ 23.7–26.2</td>
+                <td class="mono" data-countup>≈ 0.20 V</td>
+                <td class="mono" data-countup>≈ 3.4–3.5 V (max)</td>
                 <td data-i18n="tb4R">非单调回升 ≈3.2 V（恢复至初始 OCV 的 82–84%）</td>
                 <td data-i18n="tb4T">自放热持续加速（约 3 h）</td>
               </tr>
               <tr>
                 <td data-i18n="tb5E">ADC 过载</td>
-                <td class="mono">≈ 26.6–26.7</td>
-                <td class="mono">≈ 3.4 V</td>
+                <td class="mono" data-countup>≈ 26.6–26.7</td>
+                <td class="mono" data-countup>≈ 3.4 V</td>
                 <td class="mono" data-i18n="tb5V">过载后仅定性</td>
                 <td data-i18n="tb5R">有效电压定量记录终止</td>
                 <td data-i18n="tb5T">逼近急速温升与 450 °C 热失控</td>
@@ -468,18 +481,18 @@
           </table>
         </div>
 
-        <div class="mech-grid">
-          <article class="mech-card">
+        <div class="mech-grid" data-grid-focus data-stagger>
+          <article class="mech-card km-chamfer-dark" data-curtain="diag" data-vel-skew data-tilt data-tilt-max="4.2" data-hover-preview data-preview-code="HYP-01 // TAB" data-preview-metric="TRANSIENT CONTACT · +3.2 V" data-preview-tag="BEST WAVEFORM FIT">
             <span class="badge badge-teal" data-i18n="m1Tag">候选机理 01 · 最贴合回升波形</span>
             <h3 data-i18n="m1Title">瞬态电接触状态变化（顶盖 / 极耳路径）</h3>
             <p data-i18n="m1Desc">内压上升、热膨胀或泄压位移引起正极极耳与端盖之间接触电阻突变或短暂失联，泄压回弹后部分重连，从而出现“近零骤降 → 3.2 V 非单调回升”且无同步硬短路焦耳热尖峰的特征。</p>
           </article>
-          <article class="mech-card">
+          <article class="mech-card km-chamfer-dark" data-curtain="diag" data-vel-skew data-tilt data-tilt-max="4.2" data-hover-preview data-preview-code="HYP-02 // CID" data-preview-metric="PRESSURE-RELIEF ACTUATION" data-preview-tag="SAFETY STACK">
             <span class="badge badge-amber" data-i18n="m2Tag">候选机理 02 · 安全结构联动</span>
             <h3 data-i18n="m2Title">CID / 泄压防爆片触发与界面扰动</h3>
             <p data-i18n="m2Desc">由 TGA/低温副反应产气推动内压逼近 CID 动作阈值；尽管传统 CID 设计为不可逆断开，但动作前后的形变、浮空测量端或极耳应力变化均可能导致电压阶跃，易与内短路混淆。</p>
           </article>
-          <article class="mech-card">
+          <article class="mech-card km-chamfer-dark" data-curtain="diag" data-vel-skew data-tilt data-tilt-max="4.2" data-hover-preview data-preview-code="HYP-03 // ISC" data-preview-metric="RULES OUT PERMANENT HARD ISC" data-preview-tag="LOCALIZED MICRO">
             <span class="badge badge-rose" data-i18n="m3Tag">候选机理 03 · 排除“永久硬短路”</span>
             <h3 data-i18n="m3Title">局部/自愈型微短路（非永久硬短路）</h3>
             <p data-i18n="m3Desc">永久硬内短路会导致电压单调归零并伴随瞬时剧烈放热，与 3 小时持续回升的实测矛盾；但仍不能完全排除局部微短路短暂熔断/自清除后电压恢复的可能性，需原位测试进一步解耦。</p>
@@ -489,12 +502,15 @@
     </section>
 
     <!-- Module 4 (Side-Hustle Micro-Tool!): Free Client-Side ARC / Voltage CSV Analyzer -->
-    <section id="csv-tool" class="section">
+    <section id="csv-tool" class="section" data-section-label="05 / CSV TOOL" data-nav-theme="light" data-divider-wipe>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-170">ARC CSV // DETECTOR</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">FREE OPEN BROWSER TOOL · MODULE 04</span>
-            <h2 data-i18n="toolTitle">电池 ARC / 热滥用异常电压 CSV 自动检测工具</h2>
+            <h2 data-i18n="toolTitle" data-kinetic-text>电池 ARC / 热滥用异常电压 CSV 自动检测工具</h2>
             <p class="section-desc" data-i18n="toolDesc">
               将论文第 3.2 节的「基线噪声带 + 一阶导数 dV/dt + 连续 ≥3 点确认 + 自放热率 dT/dt」算法封装成零安装网页工具。100% 本地浏览器运行，支持上传你的真实测试 CSV 或一键加载论文演示数据体验。
             </p>
@@ -502,7 +518,7 @@
           <span class="privacy-badge" data-i18n="toolPrivacy">🔒 原始实验数据不离开你的电脑</span>
         </div>
 
-        <div class="tool-shell">
+        <div class="tool-shell" data-curtain="up">
           <div class="tool-controls">
             <div class="drop-zone" id="csvDropZone">
               <input id="csvFileInput" type="file" accept=".csv,.txt" hidden />
@@ -511,9 +527,9 @@
                 <small data-i18n="dzSub">支持 3 列格式：time_h, voltage_V, temp_C（自动识别表头）</small>
               </div>
               <div class="dz-actions">
-                <button id="browseCsvBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="btnBrowse">选择本地 CSV</button>
-                <button id="loadDemoCsvBtn" type="button" class="btn btn-primary btn-sm" data-i18n="btnDemoCsv">一键载入论文演示数据</button>
-                <button id="downloadTplBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="btnTplCsv">下载 CSV 模板</button>
+                <button id="browseCsvBtn" type="button" class="btn btn-secondary btn-sm" data-magnetic data-i18n="btnBrowse">选择本地 CSV</button>
+                <button id="loadDemoCsvBtn" type="button" class="btn btn-primary btn-sm" data-magnetic data-i18n="btnDemoCsv">一键载入论文演示数据</button>
+                <button id="downloadTplBtn" type="button" class="btn btn-ghost btn-sm" data-magnetic data-i18n="btnTplCsv">下载 CSV 模板</button>
               </div>
             </div>
 
@@ -531,8 +547,8 @@
                 <input id="toolPtsInput" type="number" value="3" step="1" min="1" max="10" />
               </label>
               <div class="tool-exports">
-                <button id="exportJsonBtn" type="button" class="btn btn-secondary btn-sm" data-i18n="btnExportJson">导出 JSON 报告</button>
-                <button id="exportCsvBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="btnExportCsv">导出带导数 CSV</button>
+                <button id="exportJsonBtn" type="button" class="btn btn-secondary btn-sm" data-magnetic data-i18n="btnExportJson">导出 JSON 报告</button>
+                <button id="exportCsvBtn" type="button" class="btn btn-ghost btn-sm" data-magnetic data-i18n="btnExportCsv">导出带导数 CSV</button>
               </div>
             </div>
           </div>
@@ -549,23 +565,28 @@
           </div>
 
           <!-- Subtle Side-Hustle Service CTA -->
-          <div class="service-banner">
+          <div class="service-banner km-chamfer-dark" data-curtain="left" data-vel-skew data-tilt data-tilt-max="2.2" data-hover-preview data-preview-code="LAB // AUTOMATION" data-preview-metric="ARC · DSC · XRD PIPELINES" data-preview-tag="PYTHON / MATLAB">
             <div>
               <strong data-i18n="sbTitle">需要针对你课题组或产线的批量数据处理脚本（ARC / DSC / XRD / 充放电循环）？</strong>
               <p data-i18n="sbDesc">提供 Python / MATLAB 自动化管线、论文级批量绘图与私有本地网页工具定制。</p>
             </div>
-            <a class="btn btn-primary btn-sm" data-site-link="services" href="https://jefferylegolas.github.io/#services" data-i18n="sbBtn">查看定制服务与联系 →</a>
+            <a class="btn btn-primary btn-sm" data-magnetic data-site-link="services" href="https://jefferylegolas.github.io/#services" data-i18n="sbBtn">查看定制服务与联系 →</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer id="contact" class="footer" data-section-label="06 / FOOTER" data-nav-theme="dark">
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="150">UCL MSc THESIS // 2026</span>
+      </div>
       <div class="container footer-inner">
         <div>
           <strong>Tianli Shi · 史天立</strong>
-          <p class="footer-note" data-i18n="footerNote">UCL MSc Electrochemical Propulsion Systems · 欢迎电池安全、BMS 算法与工程自动化合作交流。</p>
+          <p class="footer-note">
+            <span id="typedFooterNote" data-i18n="footerNote" data-clip-reveal>UCL MSc Electrochemical Propulsion Systems · 欢迎电池安全、BMS 算法与工程自动化合作交流。</span><span class="term-cursor" aria-hidden="true">▌</span>
+          </p>
         </div>
         <div class="footer-links">
           <a data-site-link="hub" href="https://jefferylegolas.github.io/" data-i18n="flHub">总主页</a>
@@ -575,8 +596,14 @@
         </div>
       </div>
     </footer>
+
+    <!-- Desktop Vertical Right-Side Lap-Rail (Populated by motion-pack.js >=1280px) -->
+    <aside id="kmLapRail" class="km-lap-rail" aria-hidden="true"></aside>
   </main>
 
+  <!-- Desktop Floating Matte-Carbon Hover Telemetry Preview Follower -->
+  <div id="kmHoverPreview" class="km-hover-preview" aria-hidden="true"></div>
   <script src="./app.js"></script>
+  <script src="./motion-pack.js" defer></script>
 </body>
 </html>
